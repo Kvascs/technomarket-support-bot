@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Чат поддержки — ТехноМаркет</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <main class="chat-card">
+    <header class="chat-header">
+      <div class="chat-title">
+        <h1>Поддержка ТехноМаркет</h1>
+        <span class="status-badge" id="status-label">Бот онлайн</span>
+      </div>
+      <div class="header-actions" id="chat-actions" hidden>
+        <button type="button" id="clear-btn" class="btn-header">Очистить</button>
+        <button type="button" id="logout-btn" class="btn-header">Выйти</button>
+      </div>
+    </header>
+
+    <!-- Экран входа и регистрации (JWT) -->
+    <section id="auth-view" class="auth-view">
+      <div class="auth-tabs">
+        <button type="button" class="auth-tab active" data-mode="login">Вход</button>
+        <button type="button" class="auth-tab" data-mode="register">Регистрация</button>
+      </div>
+
+      <form id="auth-form" class="auth-form" novalidate>
+        <label class="field-label">
+          Имя пользователя
+          <input type="text" id="auth-username" class="text-field" placeholder="От 3 символов" autocomplete="username" maxlength="50">
+        </label>
+        <label class="field-label">
+          Пароль
+          <input type="password" id="auth-password" class="text-field" placeholder="От 6 символов" autocomplete="current-password" maxlength="128">
+        </label>
+        <p id="auth-error" class="form-error" role="alert"></p>
+        <button type="submit" id="auth-submit" class="btn-primary">Войти</button>
+      </form>
+    </section>
+
+    <!-- Основной экран чата -->
+    <section id="chat-view" class="chat-view" hidden>
+      <div id="messages" class="chat-messages" aria-live="polite" aria-label="История сообщений"></div>
+
+      <div id="typing" class="typing-indicator" aria-hidden="true">
+        <span>Бот печатает</span><span class="dots"></span>
+      </div>
+
+      <div class="quick-replies" id="quick-replies">
+        <button type="button" class="chip" data-text="Как работает доставка?">Доставка</button>
+        <button type="button" class="chip" data-text="Как оформить возврат?">Возврат</button>
+        <button type="button" class="chip" data-text="Какие способы оплаты?">Оплата</button>
+        <button type="button" class="chip" data-text="Условия гарантии">Гарантия</button>
+      </div>
+
+      <form id="chat-form" class="chat-form" novalidate>
+        <div class="input-row">
+          <input
+            type="text"
+            id="message-input"
+            class="message-input"
+            placeholder="Напишите вопрос..."
+            autocomplete="off"
+            maxlength="1000"
+            aria-label="Текст сообщения"
+          >
+          <button type="submit" id="send-btn" class="btn-send">Отправить</button>
+        </div>
+        <p id="form-error" class="form-error" role="alert"></p>
+      </form>
+    </section>
+  </main>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
